@@ -1,72 +1,44 @@
 {
+  "name": "My Aidoku Sources",
   "sources": [
     {
-      "info": {
-        "id": "ja.rawfree",
-        "name": "Raw FREE",
-        "version": 12,
-        "url": "https://rawfree.mobi",
-        "contentRating": 1,
-        "languages": [
-          "ja"
-        ],
-        "minAppVersion": "0.8.3"
-      },
-      "config": {
-        "supportsTagSearch": true
-      },
-      "file": "sources/ja.rawfree.aix",
-      "icon": "icons/ja.rawfree.png"
-    },
-    {
-      "info": {
-        "id": "ja.soraraw",
-        "name": "SoraRaw",
-        "version": 1,
-        "url": "https://soraraw.com",
-        "contentRating": 1,
-        "languages": [
-          "ja"
-        ],
-        "minAppVersion": "0.8.3"
-      },
-      "config": {
-        "supportsTagSearch": false
-      },
-      "file": "sources/ja.soraraw.aix",
-      "icon": "icons/ja.soraraw.png"
-    },
-    {
-      "info": {
-        "id": "zh.komiic",
-        "name": "Komiic漫画",
-        "version": 5,
-        "urls": [
-          "https://komiic.cc",
-          "https://komiic.com"
-        ],
-        "contentRating": 0,
-        "languages": [
-          "zh"
-        ],
-        "minAppVersion": "0.7.1"
-      },
-      "listings": [
-        {
-          "id": "recent_update",
-          "name": "最近更新"
-        },
-        {
-          "id": "month_views",
-          "name": "本月最热"
-        },
-        {
-          "id": "all_views",
-          "name": "总排行"
-        }
+      "id": "ja.rawfree",
+      "name": "Raw FREE",
+      "version": 12,
+      "iconURL": "icons/ja.rawfree-v12.png",
+      "downloadURL": "sources/ja.rawfree-v12.aix",
+      "languages": [
+        "ja"
       ],
-      "file": "sources/zh.komiic.aix",
-      "icon": "icons/zh.komiic.png"
+      "contentRating": 1,
+      "baseURL": "https://rawfree.mobi",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "ja.soraraw",
+      "name": "SoraRaw",
+      "version": 1,
+      "iconURL": "icons/ja.soraraw-v1.png",
+      "downloadURL": "sources/ja.soraraw-v1.aix",
+      "languages": [
+        "ja"
+      ],
+      "contentRating": 1,
+      "baseURL": "https://soraraw.com",
+      "minAppVersion": "0.8.3"
+    },
+    {
+      "id": "zh.komiic",
+      "name": "Komiic漫画",
+      "version": 5,
+      "iconURL": "icons/zh.komiic-v5.png",
+      "downloadURL": "sources/zh.komiic-v5.aix",
+      "languages": [
+        "zh"
+      ],
+      "contentRating": 0,
+      "baseURL": "https://komiic.cc",
+      "minAppVersion": "0.7.1"
     }
   ]
 }
