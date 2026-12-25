@@ -1,0 +1,72 @@
+{
+  "sources": [
+    {
+      "info": {
+        "id": "ja.rawfree",
+        "name": "Raw FREE",
+        "version": 12,
+        "url": "https://rawfree.mobi",
+        "contentRating": 1,
+        "languages": [
+          "ja"
+        ],
+        "minAppVersion": "0.8.3"
+      },
+      "config": {
+        "supportsTagSearch": true
+      },
+      "file": "sources/ja.rawfree.aix",
+      "icon": "icons/ja.rawfree.png"
+    },
+    {
+      "info": {
+        "id": "ja.soraraw",
+        "name": "SoraRaw",
+        "version": 1,
+        "url": "https://soraraw.com",
+        "contentRating": 1,
+        "languages": [
+          "ja"
+        ],
+        "minAppVersion": "0.8.3"
+      },
+      "config": {
+        "supportsTagSearch": false
+      },
+      "file": "sources/ja.soraraw.aix",
+      "icon": "icons/ja.soraraw.png"
+    },
+    {
+      "info": {
+        "id": "zh.komiic",
+        "name": "Komiic漫画",
+        "version": 5,
+        "urls": [
+          "https://komiic.cc",
+          "https://komiic.com"
+        ],
+        "contentRating": 0,
+        "languages": [
+          "zh"
+        ],
+        "minAppVersion": "0.7.1"
+      },
+      "listings": [
+        {
+          "id": "recent_update",
+          "name": "最近更新"
+        },
+        {
+          "id": "month_views",
+          "name": "本月最热"
+        },
+        {
+          "id": "all_views",
+          "name": "总排行"
+        }
+      ],
+      "file": "sources/zh.komiic.aix",
+      "icon": "icons/zh.komiic.png"
+    }
+  ]
+}
