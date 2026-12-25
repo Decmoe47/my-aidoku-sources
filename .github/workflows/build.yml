@@ -36,32 +36,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p dist/sources dist/icons
           for source in sources/*; do
             (cd "$source" && aidoku package && aidoku verify package.aix)
-            id=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["info"]["id"])' "$source/res/source.json")
-            cp "$source/package.aix" "dist/sources/$id.aix"
-            cp "$source/res/icon.png" "dist/icons/$id.png"
           done
-          python3 - <<'PY'
-          import json, pathlib
-          root = pathlib.Path('dist')
-          entries = []
-          for path in sorted(pathlib.Path('sources').glob('*/res/source.json')):
-              meta = json.loads(path.read_text())
-              info = meta['info']
-              sid = info.get('id') or meta.get('id')
-              if not sid:
-                  raise SystemExit(f'missing source id in {path}: {meta!r}')
-              entry = dict(meta)
-              entry['file'] = f'sources/{sid}.aix'
-              entry['icon'] = f'icons/{sid}.png'
-              entries.append(entry)
-          assert len({item['info']['id'] for item in entries}) == len(entries), 'duplicate source IDs'
-          document = {'sources': entries}
-          (root / 'index.json').write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n')
-          (root / 'index.min.json').write_text(json.dumps(document, ensure_ascii=False, separators=(',', ':')) + '\n')
-          PY
+          rm -rf dist
+          aidoku build --output dist --name "My Aidoku Sources" sources/*/package.aix
       - name: Commit dist to main
         if: github.ref == 'refs/heads/main'
         run: |
