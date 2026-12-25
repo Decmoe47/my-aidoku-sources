@@ -50,7 +50,7 @@ jobs:
           for path in sorted(pathlib.Path('sources').glob('*/res/source.json')):
               meta = json.loads(path.read_text())
               info = meta['info']
-              sid = info['id']
+              sid = info['id'] if 'id' in info else meta['id']
               entry = dict(meta)
               entry['file'] = f'sources/{sid}.aix'
               entry['icon'] = f'icons/{sid}.png'
