@@ -1,0 +1,12 @@
+{
+  "info": {
+    "id": "ja.soraraw",
+    "name": "SoraRaw",
+    "version": 1,
+    "url": "https://soraraw.com",
+    "contentRating": 1,
+    "languages": ["ja"],
+    "minAppVersion": "0.8.3"
+  },
+  "config": { "supportsTagSearch": false }
+}

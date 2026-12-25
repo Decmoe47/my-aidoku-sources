@@ -1,0 +1,72 @@
+name: Build and publish sources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sources/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: source-index
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            sources/*/target
+          key: aidoku-${{ runner.os }}-${{ hashFiles('sources/**/Cargo.lock') }}
+      - name: Install Aidoku CLI
+        run: cargo install --locked --git https://github.com/Aidoku/aidoku-rs.git --rev ae6485e3c14ecd1fd5497d170eae884c68d04a87 aidoku-cli
+      - name: Build and verify sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/sources dist/icons
+          for source in sources/*; do
+            (cd "$source" && aidoku package && aidoku verify package.aix)
+            id=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["info"]["id"])' "$source/res/source.json")
+            cp "$source/package.aix" "dist/sources/$id.aix"
+            cp "$source/res/icon.png" "dist/icons/$id.png"
+          done
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('dist')
+          entries = []
+          for path in sorted(pathlib.Path('sources').glob('*/res/source.json')):
+              meta = json.loads(path.read_text())
+              info = meta['info']
+              sid = info['id']
+              entry = dict(meta)
+              entry['file'] = f'sources/{sid}.aix'
+              entry['icon'] = f'icons/{sid}.png'
+              entries.append(entry)
+          assert len({item['id'] for item in entries}) == len(entries), 'duplicate source IDs'
+          document = {'sources': entries}
+          (root / 'index.json').write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n')
+          (root / 'index.min.json').write_text(json.dumps(document, ensure_ascii=False, separators=(',', ':')) + '\n')
+          PY
+      - name: Commit dist to main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add dist
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: update built source packages [skip ci]'
+            git push
+          fi

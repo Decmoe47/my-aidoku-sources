@@ -1,0 +1,15 @@
+{
+	"info": {
+		"id": "ja.rawfree",
+		"name": "Raw FREE",
+		"version": 12,
+		"url": "https://rawfree.mobi",
+		"contentRating": 1,
+		"languages": ["ja"],
+		"minAppVersion": "0.8.3"
+	},
+	"config": {
+		"supportsTagSearch": true
+	}
+}
+

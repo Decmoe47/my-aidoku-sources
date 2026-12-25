@@ -1,0 +1,6 @@
+[
+  { "type": "group", "title": "SETTINGS", "items": [
+    { "key": "baseUrl", "type": "text", "title": "BASE_URL", "placeholder": "https://soraraw.com", "keyboardType": 3, "returnKeyType": 9, "autocorrectionDisabled": true, "autocapitalizationType": 0, "refreshes": ["content"] },
+    { "key": "imageNode", "type": "text", "title": "IMAGE_NODE (B/T)", "placeholder": "B", "keyboardType": 0, "returnKeyType": 9, "refreshes": ["content"] }
+  ] }
+]
