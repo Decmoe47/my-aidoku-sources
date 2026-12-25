@@ -57,7 +57,7 @@ jobs:
               entry['file'] = f'sources/{sid}.aix'
               entry['icon'] = f'icons/{sid}.png'
               entries.append(entry)
-          assert len({item['id'] for item in entries}) == len(entries), 'duplicate source IDs'
+          assert len({item['info']['id'] for item in entries}) == len(entries), 'duplicate source IDs'
           document = {'sources': entries}
           (root / 'index.json').write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n')
           (root / 'index.min.json').write_text(json.dumps(document, ensure_ascii=False, separators=(',', ':')) + '\n')
