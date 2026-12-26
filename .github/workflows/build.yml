@@ -41,6 +41,8 @@ jobs:
           done
           rm -rf dist
           aidoku build --output dist --name "My Aidoku Sources" sources/*/package.aix
+          # Keep the existing subscription URL on the client-tested index format.
+          cp dist/index.json dist/index.min.json
       - name: Commit dist to main
         if: github.ref == 'refs/heads/main'
         run: |
