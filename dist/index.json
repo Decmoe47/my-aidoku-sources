@@ -16,16 +16,16 @@
     },
     {
       "id": "ja.soraraw",
-      "name": "SoraRaw",
-      "version": 1,
-      "iconURL": "icons/ja.soraraw-v1.png",
-      "downloadURL": "sources/ja.soraraw-v1.aix",
+      "name": "Soraraw",
+      "version": 11,
+      "iconURL": "icons/ja.soraraw-v11.png",
+      "downloadURL": "sources/ja.soraraw-v11.aix",
       "languages": [
         "ja"
       ],
-      "contentRating": 1,
+      "contentRating": 2,
       "baseURL": "https://soraraw.com",
-      "minAppVersion": "0.8.3"
+      "minAppVersion": "0.9.0"
     },
     {
       "id": "zh.komiic",
