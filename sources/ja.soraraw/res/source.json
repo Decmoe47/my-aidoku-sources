@@ -1,12 +1,33 @@
 {
-  "info": {
-    "id": "ja.soraraw",
-    "name": "SoraRaw",
-    "version": 1,
-    "url": "https://soraraw.com",
-    "contentRating": 1,
-    "languages": ["ja"],
-    "minAppVersion": "0.8.3"
-  },
-  "config": { "supportsTagSearch": false }
+	"info": {
+		"id": "ja.soraraw",
+		"name": "Soraraw",
+		"version": 11,
+		"url": "https://soraraw.com",
+		"contentRating": 2,
+		"languages": ["ja"],
+		"minAppVersion": "0.9.0"
+	},
+	"listings": [
+		{
+			"id": "newest",
+			"name": "新着"
+		},
+		{
+			"id": "trending",
+			"name": "ランキング"
+		},
+		{
+			"id": "rising",
+			"name": "急上昇"
+		},
+		{
+			"id": "lifetime",
+			"name": "殿堂入り"
+		}
+	],
+	"config": {
+		"supportsAuthorSearch": true,
+		"supportsTagSearch": true
+	}
 }
