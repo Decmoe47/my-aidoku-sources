@@ -17,11 +17,25 @@ struct SoraRaw { cached_url: RefCell<Option<String>> }
 fn value<'a>(data: &'a Value, key: &str) -> &'a Value { &data[key] }
 fn string(data: &Value, key: &str) -> String { data[key].as_str().unwrap_or_default().into() }
 fn page_data(url: &str) -> Result<Value> {
-    let html = Request::get(url)?.html()?;
-    let json = html.select_first("#__NEXT_DATA__")
-        .and_then(|element| element.text())
-        .ok_or(error!("missing Next.js page data"))?;
-    Ok(serde_json::from_str(&json)?)
+    let response = Request::get(url)?.send()?;
+    if response.get_header("cf-mitigated").as_deref() == Some("challenge") {
+        return Err(error!("SoraRaw 仍在等待 Cloudflare 验证"));
+    }
+    let status = response.status_code();
+    if !(200..300).contains(&status) {
+        return Err(error!("SoraRaw 请求失败（HTTP {}）", status));
+    }
+    let html = response.get_html()?;
+    // Next.js stores JSON in a script data node, outside the visible page text.
+    let json = html.select_first("script#__NEXT_DATA__")
+        .and_then(|element| element.data())
+        .filter(|json| !json.trim().is_empty())
+        .ok_or_else(|| error!("SoraRaw 页面缺少 __NEXT_DATA__"))?;
+    let data: Value = serde_json::from_str(&json)?;
+    if data["props"]["pageProps"]["data"].is_null() {
+        return Err(error!("SoraRaw 页面缺少作品数据"));
+    }
+    Ok(data)
 }
 fn url_join(base: &str, path: &str) -> String { format!("{}{}", base.trim_end_matches('/'), path) }
 
@@ -29,16 +43,19 @@ impl Source for SoraRaw {
     fn new() -> Self { Self { cached_url: RefCell::new(None) } }
 
     fn get_search_manga_list(&self, query: Option<String>, page: i32, _filters: Vec<aidoku::FilterValue>) -> Result<MangaPageResult> {
+        // Only the initial list is embedded in the Next.js search page.
+        if page > 1 {
+            return Ok(MangaPageResult { entries: Vec::new(), has_next_page: false });
+        }
         let base = self.get_base_url()?;
         let query = query.unwrap_or_default();
-        let url = if page <= 1 { format!("{}/search?q={}", base.trim_end_matches('/'), aidoku::helpers::uri::encode_uri_component(&query)) } else { format!("{}/page/{}/?s={}", base.trim_end_matches('/'), page, aidoku::helpers::uri::encode_uri_component(&query)) };
+        let url = format!("{base}/search?q={}", aidoku::helpers::uri::encode_uri_component(&query));
         let data = page_data(&url)?;
         let entries = value(&data["props"]["pageProps"], "data").as_array().cloned().unwrap_or_default().into_iter().map(|item| {
             let slug = string(&item, "slug");
-            Manga { key: slug.clone(), title: string(&item, "name"), cover: Some(string(&item, "thumbnail")), url: Some(url_join(&base, &format!("/manga/{slug}"))), ..Default::default() }
+            Manga { key: slug.clone(), title: string(&item, "name"), cover: item["image"].as_str().map(|image| format!("https://i.mangaraw.lat/{image}")), url: Some(url_join(&base, &format!("/manga/{slug}"))), ..Default::default() }
         }).collect::<Vec<_>>();
-        let has_next_page = !entries.is_empty();
-        Ok(MangaPageResult { entries, has_next_page })
+        Ok(MangaPageResult { entries, has_next_page: false })
     }
 
     fn get_manga_update(&self, mut manga: Manga, needs_details: bool, needs_chapters: bool) -> Result<Manga> {
